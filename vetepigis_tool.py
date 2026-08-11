@@ -500,8 +500,8 @@ class VetEpiGIStool:
         self.grp4.setDefaultAction(self.xprt)
         plugin_title = 'Export selected layer'
         dlg = export.Dialog()
-        x = (self.iface.mainWindow().x()+self.iface.mainWindow().width()/2)-dlg.width()/2
-        y = (self.iface.mainWindow().y()+self.iface.mainWindow().height()/2)-dlg.height()/2
+        x = int((self.iface.mainWindow().x()+self.iface.mainWindow().width()/2)-dlg.width()/2)
+        y = int((self.iface.mainWindow().y()+self.iface.mainWindow().height()/2)-dlg.height()/2)
         dlg.move(x,y)
         dlg.setWindowTitle(plugin_title)
 
@@ -733,8 +733,8 @@ class VetEpiGIStool:
     def expDB(self):
         self.grp4.setDefaultAction(self.xprtDB)
         dlg = exportDB.Dialog()
-        x = (self.iface.mainWindow().x()+self.iface.mainWindow().width()/2)-dlg.width()/2
-        y = (self.iface.mainWindow().y()+self.iface.mainWindow().height()/2)-dlg.height()/2
+        x = int((self.iface.mainWindow().x()+self.iface.mainWindow().width()/2)-dlg.width()/2)
+        y = int((self.iface.mainWindow().y()+self.iface.mainWindow().height()/2)-dlg.height()/2)
         dlg.move(x,y)
         dlg.setWindowTitle('Export complete database')
         if dlg.exec_() == QDialog.Accepted:
@@ -931,8 +931,8 @@ class VetEpiGIStool:
         #QgsProject.instance().removeAllMapLayers()
 
         dlg = dbmaint.Dialog()
-        x = (self.iface.mainWindow().x()+self.iface.mainWindow().width()/2)-dlg.width()/2
-        y = (self.iface.mainWindow().y()+self.iface.mainWindow().height()/2)-dlg.height()/2
+        x = int((self.iface.mainWindow().x()+self.iface.mainWindow().width()/2)-dlg.width()/2)
+        y = int((self.iface.mainWindow().y()+self.iface.mainWindow().height()/2)-dlg.height()/2)
         dlg.move(x,y)
 
         dlg.setWindowTitle('Database maintenance')
@@ -1039,8 +1039,8 @@ class VetEpiGIStool:
 
 
         dlg = caser.Dialog()
-        x = (self.iface.mainWindow().x()+self.iface.mainWindow().width()/2)-dlg.width()/2
-        y = (self.iface.mainWindow().y()+self.iface.mainWindow().height()/2)-dlg.height()/2
+        x = int((self.iface.mainWindow().x()+self.iface.mainWindow().width()/2)-dlg.width()/2)
+        y = int((self.iface.mainWindow().y()+self.iface.mainWindow().height()/2)-dlg.height()/2)
         dlg.move(x,y)
         dlg.setWindowTitle('Create new case')
         dlg.label_10_outbreak_layer.setVisible(False)
