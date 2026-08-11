@@ -2639,7 +2639,7 @@ class polyDraw(QgsMapTool):
 
         col = QColor(Qt.red)
         col.setAlpha(160)
-        self.rb = QgsRubberBand(self.canvas, True)
+        self.rb = QgsRubberBand(self.canvas, Qgis.GeometryType.Polygon)
         self.rb.setColor(col)
         self.rb.setFillColor(col)
         self.rb.setWidth(1)
