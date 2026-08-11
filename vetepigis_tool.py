@@ -1084,21 +1084,21 @@ class VetEpiGIStool:
             s = attr[10]
             dlg.dateEdit_dates_suspect.setEnabled(True)
             dlg.checkBox_dates_suspect.setChecked(True)
-            qd = QDate.fromString(s, f)
+            qd = QDate.fromString(str(s), f)
             dlg.dateEdit_dates_suspect.setDate(qd)
         s = k
         if attr[11]!='' and not attr[11].isNull():
             s = attr[11]
             dlg.dateEdit_2_dates_confirmation.setEnabled(True)
             dlg.checkBox_2_dates_confirmation.setChecked(True)
-            qd = QDate.fromString(s, f)
+            qd = QDate.fromString(str(s), f)
             dlg.dateEdit_2_dates_confirmation.setDate(qd)
         s = k
         if attr[12]!='' and not attr[12].isNull():
             s = attr[12]
             dlg.dateEdit_3_dates_expiration.setEnabled(True)
             dlg.checkBox_3_dates_expiration.setChecked(True)
-            qd = QDate.fromString(s, f)
+            qd = QDate.fromString(str(s), f)
             dlg.dateEdit_3_dates_expiration.setDate(qd)
 
         if attr[13]!='' and not attr[13].isNull():
