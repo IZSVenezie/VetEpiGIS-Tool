@@ -418,8 +418,8 @@ class VetEpiGIStool:
     def printMap(self):
         self.grp4.setDefaultAction(self.xprnt)
         dlg = xprint.Dialog()
-        x = (self.iface.mainWindow().x()+self.iface.mainWindow().width()/2)-dlg.width()/2
-        y = (self.iface.mainWindow().y()+self.iface.mainWindow().height()/2)-dlg.height()/2
+        x = int((self.iface.mainWindow().x()+self.iface.mainWindow().width()/2)-dlg.width()/2)
+        y = int((self.iface.mainWindow().y()+self.iface.mainWindow().height()/2)-dlg.height()/2)
         dlg.move(x,y)
         dlg.setWindowTitle('Print map')
         logopath = os.path.join(self.plugin_dir, 'templates/logo.png')
