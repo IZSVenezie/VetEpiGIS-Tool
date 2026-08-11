@@ -1165,8 +1165,8 @@ class VetEpiGIStool:
         fid = feat.id()
 
         dlg = poi.Dialog()
-        x = (self.iface.mainWindow().x()+self.iface.mainWindow().width()/2)-dlg.width()/2
-        y = (self.iface.mainWindow().y()+self.iface.mainWindow().height()/2)-dlg.height()/2
+        x = int((self.iface.mainWindow().x()+self.iface.mainWindow().width()/2)-dlg.width()/2)
+        y = int((self.iface.mainWindow().y()+self.iface.mainWindow().height()/2)-dlg.height()/2)
         dlg.move(x,y)
         dlg.setWindowTitle('Point of Interest')
 
@@ -1287,8 +1287,8 @@ class VetEpiGIStool:
     def saveLayer(self):
         self.grp4.setDefaultAction(self.Saver)
         dlg = outbreaklayer.Dialog()
-        x = (self.iface.mainWindow().x()+self.iface.mainWindow().width()/2)-dlg.width()/2
-        y = (self.iface.mainWindow().y()+self.iface.mainWindow().height()/2)-dlg.height()/2
+        x = int((self.iface.mainWindow().x()+self.iface.mainWindow().width()/2)-dlg.width()/2)
+        y = int((self.iface.mainWindow().y()+self.iface.mainWindow().height()/2)-dlg.height()/2)
         dlg.move(x,y)
         dlg.setWindowTitle('Save layer to database')
         dlg.comboBox.setVisible(False)
@@ -1396,8 +1396,8 @@ class VetEpiGIStool:
             self.iface.mapCanvas().setCursor(Qt.CrossCursor)
 
             dlg = caser.Dialog()
-            x = (self.iface.mainWindow().x()+self.iface.mainWindow().width()/2)-dlg.width()/2
-            y = (self.iface.mainWindow().y()+self.iface.mainWindow().height()/2)-dlg.height()/2
+            x = int((self.iface.mainWindow().x()+self.iface.mainWindow().width()/2)-dlg.width()/2)
+            y = int((self.iface.mainWindow().y()+self.iface.mainWindow().height()/2)-dlg.height()/2)
             dlg.move(x,y)
             dlg.setWindowTitle('Create new case')
             dlg.label_10_outbreak_layer.setVisible(False)
@@ -1427,8 +1427,8 @@ class VetEpiGIStool:
     def copySel(self):
         self.grp1.setDefaultAction(self.copyselected)
         dlg = caser.Dialog()
-        x = (self.iface.mainWindow().x()+self.iface.mainWindow().width()/2)-dlg.width()/2
-        y = (self.iface.mainWindow().y()+self.iface.mainWindow().height()/2)-dlg.height()/2
+        x = int((self.iface.mainWindow().x()+self.iface.mainWindow().width()/2)-dlg.width()/2)
+        y = int((self.iface.mainWindow().y()+self.iface.mainWindow().height()/2)-dlg.height()/2)
         dlg.move(x,y)
         dlg.setWindowTitle('Copy selected object')
         dlg.label_4_reference.setText('Source layer:')
@@ -1528,8 +1528,8 @@ class VetEpiGIStool:
     def createPOIlayer(self):
         self.grp2.setDefaultAction(self.newpoilayer)
         dlg = outbreaklayer.Dialog()
-        x = (self.iface.mainWindow().x()+self.iface.mainWindow().width()/2)-dlg.width()/2
-        y = (self.iface.mainWindow().y()+self.iface.mainWindow().height()/2)-dlg.height()/2
+        x = int((self.iface.mainWindow().x()+self.iface.mainWindow().width()/2)-dlg.width()/2)
+        y = int((self.iface.mainWindow().y()+self.iface.mainWindow().height()/2)-dlg.height()/2)
         dlg.move(x,y)
         dlg.setWindowTitle('Create POI layer')
         dlg.comboBox.setVisible(False)
@@ -1561,8 +1561,8 @@ class VetEpiGIStool:
     def createOlayer(self):
         self.grp1.setDefaultAction(self.newoutbreak)
         dlg = outbreaklayer.Dialog()
-        x = (self.iface.mainWindow().x()+self.iface.mainWindow().width()/2)-dlg.width()/2
-        y = (self.iface.mainWindow().y()+self.iface.mainWindow().height()/2)-dlg.height()/2
+        x = int((self.iface.mainWindow().x()+self.iface.mainWindow().width()/2)-dlg.width()/2)
+        y = int((self.iface.mainWindow().y()+self.iface.mainWindow().height()/2)-dlg.height()/2)
         dlg.move(x,y)
         dlg.setWindowTitle('Create outbreak layer')
         dlg.comboBox.addItem('Point')
@@ -1596,8 +1596,8 @@ class VetEpiGIStool:
     def selectPOIs(self):
         self.grp3.setDefaultAction(self.POIer)
         dlg = select.Dialog()
-        x = (self.iface.mainWindow().x()+self.iface.mainWindow().width()/2)-dlg.width()/2
-        y = (self.iface.mainWindow().y()+self.iface.mainWindow().height()/2)-dlg.height()/2
+        x = int((self.iface.mainWindow().x()+self.iface.mainWindow().width()/2)-dlg.width()/2)
+        y = int((self.iface.mainWindow().y()+self.iface.mainWindow().height()/2)-dlg.height()/2)
         dlg.move(x,y)
         dlg.setWindowTitle('Select POIs by polygons')
 
@@ -1808,8 +1808,8 @@ class VetEpiGIStool:
     def selectROIs(self):
         self.grp3.setDefaultAction(self.Zoner)
         dlg = zone.Dialog()
-        x = (self.iface.mainWindow().x()+self.iface.mainWindow().width()/2)-dlg.width()/2
-        y = (self.iface.mainWindow().y()+self.iface.mainWindow().height()/2)-dlg.height()/2
+        x = int((self.iface.mainWindow().x()+self.iface.mainWindow().width()/2)-dlg.width()/2)
+        y = int((self.iface.mainWindow().y()+self.iface.mainWindow().height()/2)-dlg.height()/2)
         dlg.move(x,y)
         dlg.setWindowTitle('Select ROIs by polygons')
         dlg.label_2.setText("ROI layer:")
@@ -2089,8 +2089,8 @@ class VetEpiGIStool:
     def createBuffers(self):
         self.grp3.setDefaultAction(self.Bufferer)
         dlg = buffer.Dialog()
-        x = (self.iface.mainWindow().x()+self.iface.mainWindow().width()/2)-dlg.width()/2
-        y = (self.iface.mainWindow().y()+self.iface.mainWindow().height()/2)-dlg.height()/2
+        x = int((self.iface.mainWindow().x()+self.iface.mainWindow().width()/2)-dlg.width()/2)
+        y = int((self.iface.mainWindow().y()+self.iface.mainWindow().height()/2)-dlg.height()/2)
         dlg.move(x,y)
         dlg.setWindowTitle('Create buffers')
         dlg.lineEdit.setText('buffer_1000')
@@ -2318,8 +2318,8 @@ class VetEpiGIStool:
         dlg.textEdit.moveCursor(QTextCursor.Start, QTextCursor.MoveAnchor)
         dlg.textEdit.setReadOnly(True)
 
-        x = (self.iface.mainWindow().x()+self.iface.mainWindow().width()/2)-dlg.width()/2
-        y = (self.iface.mainWindow().y()+self.iface.mainWindow().height()/2)-dlg.height()/2
+        x = int((self.iface.mainWindow().x()+self.iface.mainWindow().width()/2)-dlg.width()/2)
+        y = int((self.iface.mainWindow().y()+self.iface.mainWindow().height()/2)-dlg.height()/2)
         dlg.move(x,y)
         dlg.exec_()
 
@@ -2408,8 +2408,8 @@ class VetEpiGIStool:
             self.iface.mapCanvas().setCursor(Qt.CrossCursor)
 
             dlg = poi.Dialog()
-            x = (self.iface.mainWindow().x()+self.iface.mainWindow().width()/2)-dlg.width()/2
-            y = (self.iface.mainWindow().y()+self.iface.mainWindow().height()/2)-dlg.height()/2
+            x = int((self.iface.mainWindow().x()+self.iface.mainWindow().width()/2)-dlg.width()/2)
+            y = int((self.iface.mainWindow().y()+self.iface.mainWindow().height()/2)-dlg.height()/2)
             dlg.move(x,y)
             dlg.setWindowTitle('Point of Interest')
 
