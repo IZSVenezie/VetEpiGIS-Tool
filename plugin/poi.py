@@ -61,8 +61,8 @@ class Dialog(QDialog, Ui_Dialog):
 
     def trafo(self):
         dlg = xtrafodial()
-        x = (self.x()+self.width()/2)-dlg.width()/2
-        y = (self.y()+self.height()/2)-dlg.height()/2
+        x = int((self.x()+self.width()/2)-dlg.width()/2)
+        y = int((self.y()+self.height()/2)-dlg.height()/2)
         dlg.move(x,y)
         dlg.setWindowTitle('Degree to decimal conversion')
 

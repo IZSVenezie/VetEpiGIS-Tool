@@ -231,8 +231,8 @@ class Dialog(QDialog, Ui_Dialog):
 
     def saveEn(self):
         dlg = insdlg()
-        x = (self.x()+self.width()/2)-dlg.width()/2
-        y = (self.y()+self.height()/2)-dlg.height()/2
+        x = int((self.x()+self.width()/2)-dlg.width()/2)
+        y = int((self.y()+self.height()/2)-dlg.height()/2)
         dlg.move(x,y)
         dlg.setWindowTitle(self.comboBox_lists.currentText())
         if dlg.exec_() == QDialog.Accepted:
