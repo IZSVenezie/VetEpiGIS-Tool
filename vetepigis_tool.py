@@ -34,7 +34,7 @@ from qgis.core import QgsField, QgsSpatialIndex, QgsMessageLog, QgsProject, \
     QgsCoordinateTransform, Qgis, QgsVectorFileWriter, QgsFeature, \
     QgsGeometry, QgsFeatureRequest, QgsPoint, QgsVectorLayer, QgsCoordinateReferenceSystem, \
     QgsRectangle, QgsDataSourceUri, QgsDataProvider, QgsWkbTypes, QgsPointXY, QgsLayout, \
-    QgsReadWriteContext, QgsLayoutExporter, QgsLayoutItemPage, QgsVectorDataProvider
+    QgsReadWriteContext, QgsLayoutExporter, QgsLayoutItemPage, QgsVectorDataProvider, QgsVariantUtils
 
 #Composer
 #All composer related methods have been removed from the public API and Python bindings. These classes have been replaced with the new layouts engine, based on QgsLayout, QgsLayoutItem, and the other related classes.
@@ -1101,7 +1101,7 @@ class VetEpiGIStool:
             qd = QDate.fromString(str(s), f)
             dlg.dateEdit_3_dates_expiration.setDate(qd)
 
-        if attr[13]!='' and not attr[13].isNull():
+        if not QgsVariantUtils.isNull(attr[13]) and attr[13] != '':
             dlg.textEdit_notes.setText(attr[13])
         if dlg.exec_() == QDialog.Accepted:
             QApplication.setOverrideCursor(Qt.WaitCursor)
