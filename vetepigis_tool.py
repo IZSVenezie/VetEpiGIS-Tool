@@ -2349,8 +2349,8 @@ class VetEpiGIStool:
             self.iface.mapCanvas().setCursor(Qt.CrossCursor)
 
             dlg = caser.Dialog()
-            x = (self.iface.mainWindow().x()+self.iface.mainWindow().width()/2)-dlg.width()/2
-            y = (self.iface.mainWindow().y()+self.iface.mainWindow().height()/2)-dlg.height()/2
+            x = int((self.iface.mainWindow().x()+self.iface.mainWindow().width()/2)-dlg.width()/2)
+            y = int((self.iface.mainWindow().y()+self.iface.mainWindow().height()/2)-dlg.height()/2)
             dlg.move(x,y)
 
             dlg.setWindowTitle('Create new case')
