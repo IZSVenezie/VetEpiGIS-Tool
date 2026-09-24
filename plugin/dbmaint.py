@@ -255,44 +255,50 @@ class Dialog(QDialog, Ui_Dialog):
 
         sql = ''
         self.db.open()
-        idx = self.tableView_lists.selectionModel().selectedIndexes()[1]
-        lang = self.comboBox_translation.currentText()
-        s = self.lineEdit_translation.text()
-        id = str(self.model.itemData(idx)[0])
-        if self.comboBox_lists.currentText()=='Species':
-            if lang=='en':
-                sql = "update xspecies set species='%s' where id=%s" % (s, id)
-            else:
-                sql = "select * from xspecies where enid=%s and lang='%s'" % (id, lang)
-                q = self.db.exec_(sql)
-                q.last()
-                if q.at()==0:
-                    sql = "update xspecies set species='%s' where enid=%s and lang='%s'" % (s, id, lang)
+        
+        if len(self.tableView_lists.selectionModel().selectedIndexes()) > 0:
+            idx = self.tableView_lists.selectionModel().selectedIndexes()[1]
+            lang = self.comboBox_translation.currentText()
+            s = self.lineEdit_translation.text()
+            id = str(self.model.itemData(idx)[0])
+            if self.comboBox_lists.currentText()=='Species':
+                if lang=='en':
+                    sql = "update xspecies set species='%s' where id=%s" % (s, id)
                 else:
-                    sql = "insert into xspecies (species, enid, lang) values('%s', %s, '%s')" % (s, id, lang)
-        elif self.comboBox_lists.currentText()=='Diseases':
-            if lang=='en':
-                sql = "update xdiseases set disease='%s' where id=%s" % (s, id)
-            else:
-                sql = "select * from xdiseases where enid=%s and lang='%s'" % (id, lang)
-                q = self.db.exec_(sql)
-                q.last()
-                if q.at()==0:
-                    sql = "update xdiseases set disease='%s' where enid=%s and lang='%s'" % (s, id, lang)
+                    sql = "select * from xspecies where enid=%s and lang='%s'" % (id, lang)
+                    q = self.db.exec_(sql)
+                    q.last()
+                    if q.at()==0:
+                        sql = "update xspecies set species='%s' where enid=%s and lang='%s'" % (s, id, lang)
+                    else:
+                        sql = "insert into xspecies (species, enid, lang) values('%s', %s, '%s')" % (s, id, lang)
+            elif self.comboBox_lists.currentText()=='Diseases':
+                if lang=='en':
+                    sql = "update xdiseases set disease='%s' where id=%s" % (s, id)
                 else:
-                    sql = "insert into xdiseases (disease, enid, lang) values('%s', %s, '%s')" % (s, id, lang)
-        elif self.comboBox_lists.currentText()=='POI types':
-            if lang=='en':
-                sql = "update xpoitypes set poitype='%s' where id=%s" % (s, id)
-            else:
-                sql = "select * from xpoitypes where enid=%s and lang='%s'" % (id, lang)
-                q = self.db.exec_(sql)
-                q.last()
-                if q.at()==0:
-                    sql = "update xpoitypes set poitype='%s' where enid=%s and lang='%s'" % (s, id, lang)
+                    sql = "select * from xdiseases where enid=%s and lang='%s'" % (id, lang)
+                    q = self.db.exec_(sql)
+                    q.last()
+                    if q.at()==0:
+                        sql = "update xdiseases set disease='%s' where enid=%s and lang='%s'" % (s, id, lang)
+                    else:
+                        sql = "insert into xdiseases (disease, enid, lang) values('%s', %s, '%s')" % (s, id, lang)
+            elif self.comboBox_lists.currentText()=='POI types':
+                if lang=='en':
+                    sql = "update xpoitypes set poitype='%s' where id=%s" % (s, id)
                 else:
-                    sql = "insert into xpoitypes (poitype, enid, lang) values('%s', %s, '%s')" % (s, id, lang)
-
+                    sql = "select * from xpoitypes where enid=%s and lang='%s'" % (id, lang)
+                    q = self.db.exec_(sql)
+                    q.last()
+                    if q.at()==0:
+                        sql = "update xpoitypes set poitype='%s' where enid=%s and lang='%s'" % (s, id, lang)
+                    else:
+                        sql = "insert into xpoitypes (poitype, enid, lang) values('%s', %s, '%s')" % (s, id, lang)
+        else:
+            QMessageBox.warning(self, 'Warning', 'Please select a list item first!')
+            self.db.close()
+            return
+        
         q = self.db.exec_(sql)
         self.db.commit()
         self.db.close()
