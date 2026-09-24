@@ -1080,7 +1080,7 @@ class VetEpiGIStool:
         k = '01/01/2000'
         f = 'dd/MM/yyyy'
         s = k
-        if attr[10]!='' and not attr[10].isNull():
+        if not QgsVariantUtils.isNull(attr[10]) and attr[10] != '':
             s = attr[10]
             dlg.dateEdit_dates_suspect.setEnabled(True)
             dlg.checkBox_dates_suspect.setChecked(True)
@@ -1094,7 +1094,7 @@ class VetEpiGIStool:
             qd = QDate.fromString(str(s), f)
             dlg.dateEdit_2_dates_confirmation.setDate(qd)
         s = k
-        if attr[12]!='' and not attr[12].isNull():
+        if not QgsVariantUtils.isNull(attr[12]) and attr[12] != '':
             s = attr[12]
             dlg.dateEdit_3_dates_expiration.setEnabled(True)
             dlg.checkBox_3_dates_expiration.setChecked(True)
